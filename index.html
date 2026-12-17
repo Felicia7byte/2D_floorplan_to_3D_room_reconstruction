@@ -1,0 +1,55 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Floorplan to 3D Room Reconstruction</title>
+</head>
+<body>
+    <div class="container">
+        <h1>2D Floorplan to 3D Room Reconstruction</h1>
+
+        <div class="upload-section">
+        <input
+            type="file"
+            id="upload"
+            accept="image/png,image/jpeg,image/webp"
+            hidden
+        />
+
+        <label for="upload" class="upload-button">
+            <span>+</span>
+            Choose Floorplan
+        </label>
+    </div>
+
+        <p id="status">Loading ONNX model...</p>
+
+        <div class="results">
+            <div>
+                <h3>Original Floorplan</h3>
+                <canvas id="originalCanvas"></canvas>
+            </div>
+
+            <div>
+                <h3>Segmentation Result</h3>
+                <canvas id="maskCanvas"></canvas>
+            </div>
+        </div>
+
+        <div>
+            <h3>Polygon Extraction</h3>
+            <canvas id="polygonCanvas"></canvas>
+        </div>
+
+        <div class="viewer">
+            <h2>3D Room Reconstruction</h2>
+
+            <div id="threeContainer"></div>
+        </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
